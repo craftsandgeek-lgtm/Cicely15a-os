@@ -11,7 +11,7 @@
   <meta property="og:image" content="portada.jpg">
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Allura&family=Lobster+Two:ital,wght@1,400&family=Cormorant+Garamond:wght@500;700&display=swap" rel="stylesheet">
   <style>
-    :root { color-scheme: light; --vino: #6b0f1f; --oro: #b8904a; --crema: #f7ecdf; }
+    :root { color-scheme: light; --vino: #6b0f1f; --oro: #b8904a; --crema: #f7ecdf; --rojo-cicely: #a91b0d; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       background: #3d0a14;
@@ -20,7 +20,14 @@
       text-align: center;
       padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px);
     }
-    main { width: 100%; max-width: 430px; margin: auto; background: var(--crema); overflow: hidden; }
+    main {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      margin: auto;
+      background: var(--crema);
+      overflow: hidden;
+    }
     section {
       position: relative;
       min-height: 700px;
@@ -68,12 +75,32 @@
     .s1 { justify-content: flex-start; padding-top: 170px; color: #fff; }
     .s1 h1 { font-size: 62px; text-shadow: 0 2px 10px #5a2a1acc; }
     .s1 h1 b { font-weight: 400; font-size: 1.4em; }
-    .nom { font: 400 82px/1.2 'Great Vibes', cursive; margin-top: 32px; text-shadow: 0 0 6px #b3132b, 0 0 16px #b3132b; }
-    .frase { font: italic 400 39px/1.2 'Lobster Two', cursive; color: #b0202e; text-shadow: 0 0 6px #fff, 0 0 14px #fff; }
-    .padres { font: 400 25px/1.25 Allura, cursive; color: #140a0a; text-shadow: 0 0 8px #fff8; }
-    .padres .g { align-self: flex-start; text-align: left; max-width: 280px; }
-    .pa { font-size: 36px; margin: 28px 0; }
-    .hija { font-size: 36px; color: #b0202e; margin-top: 30px; text-shadow: 0 0 8px #fff; }
+    .nom { font: 400 82px/1.2 'Great Vibes', cursive; margin-top: 32px; text-shadow: 0 0 6px #a91b0d, 0 0 16px #a91b0d; }
+    .frase { font: italic 400 39px/1.2 'Lobster Two', cursive; color: var(--rojo-cicely); text-shadow: 0 0 6px #fff, 0 0 14px #fff; }
+    .padres { container-type: inline-size; justify-content: flex-start; min-height: 0; aspect-ratio: 9 / 16; padding: 6% 5%; font-family: Allura, cursive; font-weight: 400; line-height: 1.25; color: #140a0a; text-shadow: 0 0 8px #fff8; }
+    :where(.padres) > p { font-size: 6cqw; }
+    .padres .bg { filter: brightness(.94) contrast(1.02); }
+    .padres .g { align-self: flex-start; text-align: left; font-size: 5.8cqw; }
+    .pa { font-size: 8.4cqw; line-height: 1.3; margin: 5cqw 0 4cqw; }
+    .hija {
+      font: 400 21cqw/.86 'Great Vibes', cursive;
+      color: var(--rojo-cicely);
+      margin-top: 5cqw;
+      -webkit-text-stroke: .45cqw currentColor;
+      text-shadow: 0 0 6px #fff8f0, 0 0 14px #fff8f0, 0 0 28px #fff8f0, 0 3px 6px #0004;
+    }
+    .hija span { display: block; white-space: nowrap; }
+    .hija span:first-child { font-size: 1.22em; }
+    .padres > p { position: relative; z-index: 1; }
+    /* Rosas en la esquina inferior izquierda, para enmarcar el nombre */
+    .rosas {
+      position: absolute; inset: 0; pointer-events: none;
+      background: url(mariposas.jpg) center/cover;
+      transform: scaleX(-1);
+      filter: brightness(.94) contrast(1.02);
+      -webkit-mask-image: radial-gradient(ellipse 46% 25% at 100% 100%, #000 62%, transparent 100%);
+      mask-image: radial-gradient(ellipse 46% 25% at 100% 100%, #000 62%, transparent 100%);
+    }
     .estado { margin-top: 14px; font-size: 17px; }
     .music-btn {
       position: fixed;
@@ -89,10 +116,57 @@
       box-shadow: 0 6px 18px rgba(0, 0, 0, .35);
       cursor: pointer;
     }
+
+    /* Pétalos de rosa roja cayendo */
+    .fx-layer {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 430px;
+      height: 100dvh;
+      pointer-events: none;
+      z-index: 25;
+      overflow: hidden;
+    }
+    .petalo {
+      position: absolute;
+      top: -12%;
+      width: var(--sz, 16px);
+      height: calc(var(--sz, 16px) * 0.72);
+      border-radius: 75% 15% 75% 25%;
+      background: radial-gradient(circle at 30% 25%, #e24a3b 0%, var(--rojo-cicely) 58%, #6e081a 100%);
+      box-shadow: 0 2px 6px rgba(60, 0, 12, .25);
+      opacity: var(--op, .85);
+      transform: translate3d(0, 0, 0) rotate(0deg);
+      animation: caerPetalo var(--dur, 11s) linear var(--delay, 0s) infinite;
+      will-change: transform;
+    }
+    .petalo::after {
+      content: "";
+      position: absolute;
+      inset: 18% 22% auto auto;
+      width: 35%;
+      height: 35%;
+      border-radius: 50%;
+      background: rgba(255, 195, 206, .38);
+    }
+    @keyframes caerPetalo {
+      0% { transform: translate3d(0, -10vh, 0) rotate(0deg) rotateY(0deg); }
+      50% { transform: translate3d(var(--drift, 12px), 55vh, 0) rotate(190deg) rotateY(65deg); }
+      100% { transform: translate3d(calc(var(--drift, 28px) * -0.4), 112vh, 0) rotate(380deg) rotateY(0deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .petalo { animation: none !important; }
+      .fx-layer { display: none; }
+    }
   </style>
 </head>
 <body>
 <main>
+  <div class="fx-layer" id="fx-layer" aria-hidden="true"></div>
+
   <section class="s1">
     <video class="bg" src="portada.mp4" poster="portada.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
     <h1>Mis <b>15</b> años</h1>
@@ -106,10 +180,11 @@
 
   <section class="padres">
     <video class="bg" src="mariposas.mp4" poster="mariposas.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+    <div class="rosas" aria-hidden="true"></div>
     <p class="g">Gracias a la<br>bendición de Dios<br>y al amor que hemos<br>sembrado en familia,<br>tenemos la alegría de<br>celebrar este momento<br>tan especial.</p>
     <p class="pa">Luzardo Gutiérrez<br>Carola Andrade</p>
     <p>tienen el honor de invitarlos a<br>celebrar los 15 años de su hija</p>
-    <p class="hija">Cicely Gutiérrez Andrade</p>
+    <p class="hija"><span>Cicely</span> <span>Gutiérrez</span> <span>Andrade</span></p>
   </section>
 
   <section>
@@ -148,7 +223,7 @@
   </section>
 
   <section class="full">
-    <img src="vestimenta.jpg" alt="Código de vestimenta formal elegante. Evitar rojo, dorado y blanco, reservados para la quinceañera.">
+    <img src="vestimenta.rojo.jpeg" alt="Código de vestimenta formal elegante. Evitar rojo, dorado y blanco, reservados para la quinceañera.">
   </section>
 
   <section class="petalos">
@@ -197,6 +272,25 @@
   }
   tic();
   setInterval(tic, 1000);
+
+  (function initFx() {
+    const fx = document.getElementById("fx-layer");
+    if (!fx) return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < 22; i++) {
+      const p = document.createElement("span");
+      p.className = "petalo";
+      p.style.left = `${(i % 2 ? 85 : 1) + Math.round(Math.random() * 9)}%`;
+      p.style.setProperty("--sz", `${12 + Math.round(Math.random() * 11)}px`);
+      p.style.setProperty("--dur", `${8 + Math.round(Math.random() * 7)}s`);
+      p.style.setProperty("--delay", `${-(Math.random() * 12).toFixed(2)}s`);
+      p.style.setProperty("--drift", `${(Math.random() > 0.5 ? 1 : -1) * (6 + Math.round(Math.random() * 12))}px`);
+      p.style.setProperty("--op", `${(0.62 + Math.random() * 0.32).toFixed(2)}`);
+      frag.appendChild(p);
+    }
+    fx.appendChild(frag);
+  })();
 
   const audioGeneral = document.getElementById("audio-general");
   const musicBtn = document.getElementById("music-toggle");
