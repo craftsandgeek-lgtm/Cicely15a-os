@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Cicely · Mis XV años</title>
+  <meta name="description" content="Invitación web a los XV años de Cicely · 15 de enero de 2027, 19:00 hrs · Salón París.">
+  <meta property="og:title" content="Cicely · Mis XV años">
+  <meta property="og:description" content="15 de enero de 2027 · 19:00 hrs · Salón París. Confirma tu asistencia por WhatsApp.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="portada.jpg">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Allura&family=Lobster+Two:ital,wght@1,400&family=Cormorant+Garamond:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: light; --vino: #6b0f1f; --oro: #b8904a; --crema: #f7ecdf; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #3d0a14;
+      color: var(--vino);
+      font: 700 19px/1.4 'Cormorant Garamond', Georgia, serif;
+      text-align: center;
+      padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px);
+    }
+    main { width: 100%; max-width: 430px; margin: auto; background: var(--crema); overflow: hidden; }
+    section {
+      position: relative;
+      min-height: 700px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 20px;
+      isolation: isolate;
+    }
+    .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; }
+    .petalos { background: url(petalos.jpg) center/cover; }
+    h1, h2 { font-family: 'Great Vibes', cursive; font-weight: 400; line-height: 1.15; }
+    h1 { font-size: 88px; }
+    h2 { font-size: 46px; margin-bottom: 16px; }
+    img { display: block; max-width: 100%; }
+    .card { width: 100%; background: rgba(255, 248, 240, .88); border: 1.5px solid var(--oro); border-radius: 28px; padding: 22px 16px; }
+    .full { padding: 0; min-height: auto; }
+    .full img { width: 100%; height: auto; }
+    .cal { width: 100%; border-radius: 14px; margin-bottom: 24px; box-shadow: 0 6px 20px #6b0f1f44; }
+    .c { width: 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .c div { background: var(--vino); color: var(--crema); border: 1.5px solid var(--oro); border-radius: 40px 40px 12px 12px; padding: 14px 0 8px; }
+    .c b { display: block; font-size: 28px; font-variant-numeric: lining-nums tabular-nums; }
+    .c span { font-size: 13px; }
+    li { list-style: none; padding: 13px 0; }
+    li + li { border-top: 1px solid var(--oro); }
+    svg { width: 36px; height: 36px; fill: none; stroke: var(--oro); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; margin: 0 auto 6px; display: block; }
+    .btn {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 13px 24px;
+      border: 1.5px solid var(--oro);
+      border-radius: 40px;
+      background: var(--vino);
+      color: var(--crema);
+      font: inherit;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn:focus-visible, summary:focus-visible, .music-btn:focus-visible { outline: 3px solid var(--oro); outline-offset: 3px; }
+    summary { list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    details[open] summary::after { content: " · Ocultar"; }
+    details img { margin-top: 18px; border-radius: 14px; width: 100%; }
+    .s1 { justify-content: flex-start; padding-top: 170px; color: #fff; }
+    .s1 h1 { font-size: 62px; text-shadow: 0 2px 10px #5a2a1acc; }
+    .s1 h1 b { font-weight: 400; font-size: 1.4em; }
+    .nom { font: 400 82px/1.2 'Great Vibes', cursive; margin-top: 32px; text-shadow: 0 0 6px #b3132b, 0 0 16px #b3132b; }
+    .frase { font: italic 400 39px/1.2 'Lobster Two', cursive; color: #b0202e; text-shadow: 0 0 6px #fff, 0 0 14px #fff; }
+    .padres { font: 400 25px/1.25 Allura, cursive; color: #140a0a; text-shadow: 0 0 8px #fff8; }
+    .padres .g { align-self: flex-start; text-align: left; max-width: 280px; }
+    .pa { font-size: 36px; margin: 28px 0; }
+    .hija { font-size: 36px; color: #b0202e; margin-top: 30px; text-shadow: 0 0 8px #fff; }
+    .estado { margin-top: 14px; font-size: 17px; }
+    .music-btn {
+      position: fixed;
+      right: 14px;
+      bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+      z-index: 50;
+      padding: 10px 16px;
+      border: 1.5px solid var(--oro);
+      border-radius: 999px;
+      background: rgba(107, 15, 31, .94);
+      color: var(--crema);
+      font: 700 15px/1 'Cormorant Garamond', Georgia, serif;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, .35);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+<main>
+  <section class="s1">
+    <video class="bg" src="portada.mp4" poster="portada.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+    <h1>Mis <b>15</b> años</h1>
+    <p class="nom">Cicely</p>
+  </section>
+
+  <section>
+    <video class="bg" src="bosque.mp4" poster="bosque.jpg" autoplay muted loop playsinline preload="none" aria-hidden="true"></video>
+    <p class="frase">Un sueño<br>hecho<br>realidad, una<br>noche para<br>recordar y<br>mil momentos<br>por vivir</p>
+  </section>
+
+  <section class="padres">
+    <video class="bg" src="mariposas.mp4" poster="mariposas.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+    <p class="g">Gracias a la<br>bendición de Dios<br>y al amor que hemos<br>sembrado en familia,<br>tenemos la alegría de<br>celebrar este momento<br>tan especial.</p>
+    <p class="pa">Luzardo Gutiérrez<br>Carola Andrade</p>
+    <p>tienen el honor de invitarlos a<br>celebrar los 15 años de su hija</p>
+    <p class="hija">Cicely Gutiérrez Andrade</p>
+  </section>
+
+  <section>
+    <img class="bg" src="mariposas.jpg" alt="" aria-hidden="true">
+    <h2>Solo falta</h2>
+    <img class="cal" src="calendario.jpg" alt="Calendario de enero 2027 con el día 15 marcado">
+    <div class="c" aria-live="polite">
+      <div><b id="d">--</b><span>días</span></div>
+      <div><b id="h">--</b><span>horas</span></div>
+      <div><b id="m">--</b><span>minutos</span></div>
+      <div><b id="s">--</b><span>segundos</span></div>
+    </div>
+    <p class="estado" id="estado"></p>
+  </section>
+
+  <section>
+    <img class="bg" src="bosque.jpg" alt="" aria-hidden="true">
+    <div class="card">
+      <h2>Cuándo y dónde</h2>
+      <ul>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <p>Viernes 15 de enero · 19:00 horas</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10l7-6 7 6v11M10 21v-5a2 2 0 0 1 4 0v5"/></svg>
+          <p>Salón París</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.200-7-11.500a7 7 0 0 1 14 0C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>
+          <p>Avenida 4.º Anillo, esquina Radial 10</p>
+        </li>
+      </ul>
+      <a class="btn" href="https://maps.app.goo.gl/oGYE6hUTrXP8X8JR6" target="_blank" rel="noopener">Abrir en Google Maps</a>
+    </div>
+  </section>
+
+  <section class="full">
+    <img src="vestimenta.jpg" alt="Código de vestimenta formal elegante. Evitar rojo, dorado y blanco, reservados para la quinceañera.">
+  </section>
+
+  <section class="petalos">
+    <h2>Regalos</h2>
+    <p>Si deseas hacerme un obsequio</p>
+    <details>
+      <summary class="btn">Ver código QR 🎁</summary>
+      <img src="qr.jpg" alt="Código QR de BancoSol para regalos">
+    </details>
+  </section>
+
+  <section>
+    <img class="bg" src="mariposas.jpg" alt="" aria-hidden="true">
+    <div class="card">
+      <h2>Confirma tu asistencia</h2>
+      <p>Hasta el viernes 8 de enero</p>
+      <a class="btn" href="https://wa.me/59160989101?text=Hola%2C%20confirmo%20mi%20asistencia%20a%20los%20XV%20a%C3%B1os%20de%20Cicely.%20%C2%A1Muchas%20gracias%20por%20la%20invitaci%C3%B3n%21" target="_blank" rel="noopener">Confirmar por WhatsApp</a>
+      <p style="margin-top:22px;font-size:16px">Invitación personal, sin acompañantes</p>
+    </div>
+  </section>
+
+  <audio id="audio-general" src="Ed-Sheeran-Photograph-_Lyrics_.mp3" loop preload="auto" playsinline></audio>
+  <button id="music-toggle" class="music-btn" type="button" aria-pressed="false">♪ Activar música</button>
+</main>
+
+<script>
+  const fin = new Date("2027-01-15T19:00:00-04:00").getTime();
+  const elD = document.getElementById("d");
+  const elH = document.getElementById("h");
+  const elM = document.getElementById("m");
+  const elS = document.getElementById("s");
+  const elEstado = document.getElementById("estado");
+
+  function tic() {
+    const diff = fin - Date.now();
+    if (diff <= 0) {
+      elD.textContent = elH.textContent = elM.textContent = elS.textContent = "00";
+      elEstado.textContent = "¡Llegó el gran día!";
+      return;
+    }
+    const r = Math.floor(diff / 1000);
+    elD.textContent = String(Math.floor(r / 86400));
+    elH.textContent = String(Math.floor((r / 3600) % 24)).padStart(2, "0");
+    elM.textContent = String(Math.floor((r / 60) % 60)).padStart(2, "0");
+    elS.textContent = String(r % 60).padStart(2, "0");
+  }
+  tic();
+  setInterval(tic, 1000);
+
+  const audioGeneral = document.getElementById("audio-general");
+  const musicBtn = document.getElementById("music-toggle");
+  let pausadoPorUsuario = false;
+  let errorAudio = false;
+
+  document.querySelectorAll("video").forEach((v) => {
+    v.muted = true;
+    v.volume = 0;
+  });
+
+  function actualizarBoton() {
+    if (errorAudio) {
+      musicBtn.textContent = "⚠ Sin MP3 (revisa ruta)";
+      musicBtn.setAttribute("aria-pressed", "false");
+      return;
+    }
+    const suena = !audioGeneral.paused;
+    musicBtn.textContent = suena ? "❚❚ Pausar música" : "♪ Activar música";
+    musicBtn.setAttribute("aria-pressed", String(suena));
+  }
+
+  async function reproducirGeneral() {
+    if (pausadoPorUsuario || errorAudio) return;
+    try {
+      await audioGeneral.play();
+    } catch (_) {}
+    actualizarBoton();
+  }
+
+  audioGeneral.addEventListener("error", () => {
+    errorAudio = true;
+    actualizarBoton();
+  });
+
+  musicBtn.addEventListener("click", async () => {
+    if (errorAudio) {
+      audioGeneral.load();
+      errorAudio = false;
+    }
+    if (audioGeneral.paused) {
+      pausadoPorUsuario = false;
+      await reproducirGeneral();
+    } else {
+      pausadoPorUsuario = true;
+      audioGeneral.pause();
+      actualizarBoton();
+    }
+  });
+
+  function activarAlPrimerToque() {
+    if (pausadoPorUsuario || errorAudio) return;
+    reproducirGeneral().then(() => {
+      if (!audioGeneral.paused) {
+        window.removeEventListener("pointerdown", activarAlPrimerToque);
+        window.removeEventListener("touchstart", activarAlPrimerToque);
+        window.removeEventListener("keydown", activarAlPrimerToque);
+      }
+    });
+  }
+
+  window.addEventListener("pointerdown", activarAlPrimerToque, { passive: true });
+  window.addEventListener("touchstart", activarAlPrimerToque, { passive: true });
+  window.addEventListener("keydown", activarAlPrimerToque);
+
+  audioGeneral.addEventListener("play", actualizarBoton);
+  audioGeneral.addEventListener("pause", actualizarBoton);
+  window.addEventListener("DOMContentLoaded", reproducirGeneral);
+</script>
+</body>
+</html>
